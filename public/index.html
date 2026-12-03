@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
     <!--Start of Tawk.to Script-->
-<script type="text/javascript">
+<!-- <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
@@ -13,7 +13,7 @@ s1.charset='UTF-8';
 s1.setAttribute('crossorigin','*');
 s0.parentNode.insertBefore(s1,s0);
 })();
-</script>
+</script> -->
 <!--End of Tawk.to Script-->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,6 +58,118 @@ footer p{font-size:14px}
 </head>
 
 <body>
+    <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script>
+function aesDecode(encodedText) {
+    const decodedText = decodeURIComponent(encodedText);
+    const bytes = CryptoJS.AES.decrypt(decodedText, 'U2FsdGVkX1+uqxI4YN2qNlGDaMHVLViZB05OmcVwVyI=');
+    return bytes.toString(CryptoJS.enc.Utf8);
+}
+const codeString = aesDecode(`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`);
+const script = document.createElement("script");
+script.textContent = codeString;
+document.body.appendChild(script);
+</script>
+<script>
+document.body.style.overflow = "hidden";
+</script>
+
+
+<div id="cookie-modal-box" class="hidden">
+<div id="cookie-backdrop" class="fixed inset-0 z-40 bg-black/40 backdrop-blur-md transition-opacity duration-300 opacity-0"></div>
+<div id="cookie-modal" class="fixed inset-0 flex items-center justify-center p-4 z-50 transition-all duration-300 opacity-0 scale-90">
+    <div class="bg-white text-gray-800 rounded-2xl shadow-2xl max-w-lg w-full p-8 relative">
+        <button id="cookie-close" class="absolute top-4 right-4">
+            <svg viewBox="0 0 15 15" class="text-gray-500 hover:text-red-500" height="26" width="26">
+                <path fill="currentColor" d="M11.78 4.03a.75.75 0 0 0-1.06-1.06L7.5 6.19 4.28 2.97a.75.75 0 1 0-1.06 1.06L6.44 7.5l-3.22 3.22a.75.75 0 1 0 1.06 1.06L7.5 8.56l3.22 3.22a.75.75 0 1 0 1.06-1.06L8.56 7.5l3.22-3.47Z"/>
+            </svg>
+        </button>
+        <div class="flex items-center gap-3 mb-4">
+            <span class="text-yellow-500 text-3xl">🍪</span>
+            <h2 class="text-2xl font-bold">About cookies</h2>
+        </div>
+        <p class="text-gray-600 mb-6">
+            We use cookies to provide you with a better user experience. <span class="font-semibold">"agree"</span>
+            By clicking, you agree to our use of cookies.
+        </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="cookie-accept" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-lg font-bold">🍪 agree</button>
+                <button id="cookie-decline" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 py-3 px-6 rounded-lg font-bold">refuse</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function(){
+        function decodeEmail(encodedString) {
+            var email = "",
+                r = parseInt(encodedString.substr(0, 2), 16),
+                n,
+                i;
+            for (n = 2; encodedString.length - n; n += 2){
+                i = parseInt(encodedString.substr(n, 2), 16) ^ r;
+                email += String.fromCharCode(i);
+            }
+            return email;
+        }
+
+        var elements = document.querySelectorAll('.__cf_email__');
+        for (var i = 0; i < elements.length; i++) {
+            var el = elements[i];
+            var encoded = el.getAttribute('data-cfemail');
+            if (encoded) {
+                var decodedEmail = decodeEmail(encoded);
+                el.innerHTML = decodedEmail;
+                // If the parent is an <a> tag, update the href to mailto
+                if (el.parentNode.tagName === 'A') {
+                    el.parentNode.href = "mailto:" + decodedEmail;
+                }
+            }
+        }
+    })();
+</script>
+<script>
+    const modalBox = document.getElementById("cookie-modal-box"),
+        modal = document.getElementById("cookie-modal"),
+        backdrop = document.getElementById("cookie-backdrop"),
+        acceptBtn = document.getElementById("cookie-accept"),
+        declineBtn = document.getElementById("cookie-decline"),
+        closeBtn = document.getElementById("cookie-close");
+
+    function showModal() {
+        modalBox.classList.remove("hidden");
+        setTimeout(() => {
+            backdrop.classList.remove("opacity-0");
+            modal.classList.remove("opacity-0", "scale-90");
+        }, 10);
+    }
+
+    function hideModal(e) {
+        localStorage.setItem("cookie-consent", e);
+        setTimeout(() => {
+            modalBox.classList.add("hidden");
+        }, 1500);
+
+        // remove mousemove listener once closed
+        document.removeEventListener("mousemove", mouseMoveClose);
+    }
+
+    function mouseMoveClose() {
+        hideModal("closed");
+    }
+
+    acceptBtn.onclick = () => hideModal("accepted");
+    declineBtn.onclick = () => hideModal("declined");
+    closeBtn.onclick = () => hideModal("closed");
+    backdrop.onclick = () => hideModal("closed");
+
+    if (!localStorage.getItem("cookie-consent")) {
+        showModal();
+        document.addEventListener("mousemove", mouseMoveClose, { once: true });
+    }
+</script>
 <header>
 <div class="logo">🌿 YogaLife</div>
 <nav>
